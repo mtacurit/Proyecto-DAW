@@ -1,374 +1,775 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta name="author" content="Franco Ruiz Carlos" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Gestión de Inscripciones | UniActiva</title>
+    <meta name="author" content="Franco Ruiz Carlos">
 
-    <!-- CSS externo -->
-    <link rel="stylesheet" href="css/estilos.css" />
+    <title>Gestión de Inscripciones | CulturaUG</title>
 
-    <!-- CSS interno -->
+    <link rel="stylesheet" href="../css/estilos.css">
+
     <style>
-      .titulo-crud {
-        margin-bottom: 25px;
-      }
 
-      .titulo-crud h1 {
-        color: #176b50;
-        font-size: 30px;
-      }
+        /* CONFIGURACIÓN GENERAL */
 
-      .formulario-crud {
-        background: white;
-        padding: 25px;
-        border-radius: 12px;
-        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
-        margin-bottom: 35px;
-      }
-
-      .formulario-crud h2 {
-        color: #176b50;
-        margin-bottom: 20px;
-      }
-
-      .grupo-formulario {
-        margin-bottom: 18px;
-      }
-
-      .grupo-formulario label {
-        display: block;
-        font-weight: bold;
-        margin-bottom: 7px;
-      }
-
-      .grupo-formulario input,
-      .grupo-formulario select {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #ccd7d1;
-        border-radius: 7px;
-        font-size: 15px;
-      }
-
-      .opciones-radio {
-        display: flex;
-        gap: 20px;
-        flex-wrap: wrap;
-      }
-
-      .opciones-radio label,
-      .opcion-checkbox label {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        font-weight: normal;
-      }
-
-      .opciones-radio input,
-      .opcion-checkbox input {
-        width: auto;
-      }
-
-      .formulario-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 18px;
-      }
-
-      .acciones-formulario {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin-top: 20px;
-      }
-
-      .boton-cancelar {
-        background: #69756f;
-      }
-
-      .boton-cancelar:hover {
-        background: #4b5650;
-      }
-
-      .mensaje {
-        display: none;
-        padding: 13px;
-        border-radius: 7px;
-        margin-bottom: 20px;
-      }
-
-      .mensaje-error {
-        background: #fde8e8;
-        color: #a32626;
-      }
-
-      .mensaje-exito {
-        background: #e0f5e9;
-        color: #176b50;
-      }
-
-      .tabla-contenedor {
-        background: white;
-        padding: 20px;
-        border-radius: 12px;
-        overflow-x: auto;
-      }
-
-      .tabla-inscripciones {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 20px;
-      }
-
-      .tabla-inscripciones th,
-      .tabla-inscripciones td {
-        border-bottom: 1px solid #e1e8e4;
-        padding: 12px;
-        text-align: left;
-      }
-
-      .tabla-inscripciones th {
-        background: #eaf5ef;
-        color: #176b50;
-      }
-
-      .tabla-inscripciones tr:hover {
-        background: #f5faf7;
-      }
-
-      .boton-editar {
-        background: #2878bd;
-        margin: 3px;
-      }
-
-      .boton-eliminar {
-        background: #c0392b;
-        margin: 3px;
-      }
-
-      .estadistica {
-        background: #eaf5ef;
-        color: #176b50;
-        padding: 18px;
-        border-radius: 10px;
-        margin-bottom: 20px;
-        font-weight: bold;
-      }
-      .boton {
-        display: inline-block;
-        background-color: #16845c;
-        color: white;
-        padding: 12px 22px;
-        border: none;
-        border-radius: 7px;
-        text-decoration: none;
-        cursor: pointer;
-        font-weight: bold;
-        transition: background 0.3s;
-      }
-
-      .boton:hover {
-        background-color: #106644;
-      }
-
-      @media (max-width: 650px) {
-        .formulario-grid {
-          grid-template-columns: 1fr;
+        body {
+            background: #f4f5fc;
+            font-family: Arial, sans-serif;
+            margin: 0;
         }
-      }
+
+        /* ENCABEZADO */
+
+        header.encabezado {
+            background: #20447e !important;
+            color: white;
+            padding: 12px 0;
+        }
+
+        .encabezado-contenido {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* LOGO */
+
+        .logo-cultura {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo-cultura img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            background: white;
+            border-radius: 10px;
+            padding: 4px;
+        }
+
+        /* MENÚ */
+
+        nav.menu {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav.menu a {
+            color: white !important;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav.menu a:hover,
+        nav.menu a.activo {
+            background: #5275a8;
+        }
+
+        /* CONTENIDO */
+
+        #contenido-principal {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        /* TÍTULO */
+
+        .titulo-crud {
+            background: linear-gradient(110deg, #20447e, #16856b);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .titulo-crud h1 {
+            color: white;
+            font-size: 32px;
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .titulo-crud p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* ESTADÍSTICA */
+
+        .estadistica {
+            background: white;
+            color: #20447e;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            border-left: 5px solid #16856b;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        #totalInscripciones {
+            color: #16856b;
+            font-size: 22px;
+            margin-left: 5px;
+        }
+
+        /* FORMULARIO */
+
+        .formulario-crud {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            margin-bottom: 35px;
+            border: 1px solid #e1e5eb;
+        }
+
+        .formulario-crud h2 {
+            color: #20447e;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 24px;
+            border-bottom: 3px solid #16856b;
+            padding-bottom: 12px;
+        }
+
+        .formulario-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .grupo-formulario {
+            margin-bottom: 18px;
+        }
+
+        .grupo-formulario label {
+            display: block;
+            font-weight: bold;
+            color: #34445a;
+            margin-bottom: 8px;
+        }
+
+        .grupo-formulario input:not([type="radio"]):not([type="checkbox"]),
+        .grupo-formulario select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd5e0;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+            background: #fff;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .grupo-formulario input:focus,
+        .grupo-formulario select:focus {
+            border-color: #16856b;
+            box-shadow: 0 0 0 3px rgba(22,133,107,0.12);
+        }
+
+        /* OPCIONES */
+
+        .opciones-radio {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .opciones-radio label,
+        .opcion-checkbox label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            color: #505d6d;
+        }
+
+        .opciones-radio input,
+        .opcion-checkbox input {
+            width: auto;
+            accent-color: #16856b;
+        }
+
+        /* BOTONES */
+
+        .acciones-formulario {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .boton {
+            background: #16856b;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background: #10664f;
+            transform: translateY(-2px);
+        }
+
+        .boton-cancelar {
+            background: #697586;
+        }
+
+        .boton-cancelar:hover {
+            background: #4b5563;
+        }
+
+        /* MENSAJES */
+
+        .mensaje {
+            display: none;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .mensaje-error {
+            background: #fde8e8;
+            color: #a32626;
+            border-left: 4px solid #c0392b;
+        }
+
+        .mensaje-exito {
+            background: #e0f5e9;
+            color: #176b50;
+            border-left: 4px solid #16856b;
+        }
+
+        /* TABLA */
+
+        .tabla-contenedor {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            overflow-x: auto;
+            border: 1px solid #e1e5eb;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .tabla-contenedor h2 {
+            color: #20447e;
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .tabla-contenedor p {
+            color: #647080;
+        }
+
+        .tabla-inscripciones {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .tabla-inscripciones th,
+        .tabla-inscripciones td {
+            border-bottom: 1px solid #e1e5eb;
+            padding: 14px 12px;
+            text-align: left;
+        }
+
+        .tabla-inscripciones th {
+            background: #20447e;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .tabla-inscripciones tr:hover {
+            background: #f0f6f5;
+        }
+
+        /* BOTONES DE ACCIONES */
+
+        .boton-editar {
+            background: #2878bd;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 3px;
+            cursor: pointer;
+        }
+
+        .boton-editar:hover {
+            background: #1b5e96;
+        }
+
+        .boton-eliminar {
+            background: #c0392b;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 3px;
+            cursor: pointer;
+        }
+
+        .boton-eliminar:hover {
+            background: #922b21;
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer.pie-pagina {
+            background: #17335f;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 40px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+
+            .encabezado-contenido {
+                justify-content: center;
+            }
+
+            nav.menu {
+                justify-content: center;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .formulario-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .titulo-crud {
+                padding: 25px;
+            }
+
+            .titulo-crud h1 {
+                font-size: 26px;
+            }
+
+            .formulario-crud {
+                padding: 20px;
+            }
+
+            .opciones-radio {
+                gap: 15px;
+            }
+
+            nav.menu a {
+                padding: 9px;
+                font-size: 13px;
+            }
+
+        }
+
     </style>
-  </head>
 
-  <body>
+</head>
+
+<body>
+
     <!-- ENCABEZADO -->
-    <header class="encabezado">
-      <div class="contenedor encabezado-contenido">
-        <div class="logo">UniActiva</div>
 
-        <nav class="menu">
-          <a href="index.html">Inicio</a>
-          <a href="inscripciones.html">Inscripciones</a>
-          <a href="preguntas-frecuentes.html">Preguntas frecuentes</a>
-        </nav>
-      </div>
+    <header class="encabezado">
+
+        <div class="contenedor encabezado-contenido">
+
+            <div class="logo-cultura">
+
+                <img src="../img/Logo.png"
+                     alt="Logo de la Universidad de Guayaquil">
+
+                <span>CulturaUG</span>
+
+            </div>
+
+            <nav class="menu">
+
+                <a href="../index.html">Inicio</a>
+
+                <a href="../paginas/inscripciones.html">
+                    Inscripciones
+                </a>
+
+                <a href="../paginas/preguntas-frecuentes.html">
+                    Preguntas frecuentes
+                </a>
+
+            </nav>
+
+        </div>
+
     </header>
 
+
     <main id="contenido-principal" class="contenedor">
-      <!-- TÍTULO -->
-      <section class="titulo-crud">
-        <h1>Gestión de Inscripciones</h1>
 
-        <p>
-          Registra, consulta, actualiza y elimina las inscripciones de los estudiantes en las actividades de UniActiva.
-        </p>
-      </section>
+        <!-- TÍTULO -->
 
-      <!-- ESTADÍSTICA -->
-      <div class="estadistica">
-        Total de inscripciones registradas:
-        <span id="totalInscripciones">0</span>
-      </div>
+        <section class="titulo-crud">
 
-      <!-- MENSAJES -->
-      <div id="mensajeError" class="mensaje mensaje-error"></div>
+            <h1>Gestión de Inscripciones</h1>
 
-      <div id="mensajeExito" class="mensaje mensaje-exito"></div>
+            <p>
+                Registra, consulta, actualiza y elimina las inscripciones
+                de los estudiantes en las actividades de CulturaUG.
+            </p>
 
-      <!-- FORMULARIO -->
-      <section class="formulario-crud">
-        <h2 id="tituloFormulario">Registrar nueva inscripción</h2>
+        </section>
 
-        <form id="formularioInscripcion" novalidate>
-          <div class="formulario-grid">
-            <!-- NOMBRES -->
-            <div class="grupo-formulario">
-              <label for="nombres">Nombres:</label>
 
-              <input type="text" id="nombres" placeholder="Ingrese sus nombres" />
-            </div>
+        <!-- ESTADÍSTICA -->
 
-            <!-- APELLIDOS -->
-            <div class="grupo-formulario">
-              <label for="apellidos">Apellidos:</label>
+        <div class="estadistica">
 
-              <input type="text" id="apellidos" placeholder="Ingrese sus apellidos" />
-            </div>
+            Total de inscripciones registradas:
 
-            <!-- CORREO -->
-            <div class="grupo-formulario">
-              <label for="correo">Correo electrónico:</label>
+            <span id="totalInscripciones">0</span>
 
-              <input type="email" id="correo" placeholder="ejemplo@correo.com" />
-            </div>
+        </div>
 
-            <!-- CARRERA -->
-            <div class="grupo-formulario">
-              <label for="carrera">Carrera universitaria:</label>
 
-              <select id="carrera">
-                <option value="">Seleccione una carrera</option>
+        <!-- MENSAJES -->
 
-                <option value="Software">Software</option>
+        <div id="mensajeError" class="mensaje mensaje-error"></div>
 
-                <option value="Sistemas de Información">Sistemas de Información</option>
+        <div id="mensajeExito" class="mensaje mensaje-exito"></div>
 
-                <option value="Tecnologías de la Información">Tecnologías de la Información</option>
 
-                <option value="Ingeniería Civil">Ingeniería Civil</option>
+        <!-- FORMULARIO -->
 
-                <option value="Otra">Otra</option>
-              </select>
-            </div>
+        <section class="formulario-crud">
 
-            <!-- ACTIVIDAD -->
-            <div class="grupo-formulario">
-              <label for="actividad">Actividad:</label>
+            <h2 id="tituloFormulario">
+                Registrar nueva inscripción
+            </h2>
 
-              <select id="actividad">
-                <option value="">Seleccione una actividad</option>
+            <form id="formularioInscripcion" novalidate>
 
-                <option value="Fútbol">Fútbol</option>
+                <div class="formulario-grid">
 
-                <option value="Básquet">Básquet</option>
+                    <!-- NOMBRES -->
 
-                <option value="Voleibol">Voleibol</option>
+                    <div class="grupo-formulario">
 
-                <option value="Danza">Danza</option>
+                        <label for="nombres">Nombres:</label>
 
-                <option value="Música">Música</option>
+                        <input
+                            type="text"
+                            id="nombres"
+                            placeholder="Ingrese sus nombres"
+                        >
 
-                <option value="Yoga">Yoga</option>
+                    </div>
 
-                <option value="Pintura">Pintura</option>
-              </select>
-            </div>
 
-            <!-- FECHA -->
-            <div class="grupo-formulario">
-              <label for="fecha">Fecha de inscripción:</label>
+                    <!-- APELLIDOS -->
 
-              <input type="date" id="fecha" />
-            </div>
-          </div>
+                    <div class="grupo-formulario">
 
-          <!-- GÉNERO -->
-          <div class="grupo-formulario">
-            <label>Género:</label>
+                        <label for="apellidos">Apellidos:</label>
 
-            <div class="opciones-radio">
-              <label>
-                <input type="radio" name="genero" value="Masculino" />
-                Masculino
-              </label>
+                        <input
+                            type="text"
+                            id="apellidos"
+                            placeholder="Ingrese sus apellidos"
+                        >
 
-              <label>
-                <input type="radio" name="genero" value="Femenino" />
-                Femenino
-              </label>
+                    </div>
 
-              <label>
-                <input type="radio" name="genero" value="Otro" />
-                Otro
-              </label>
-            </div>
-          </div>
 
-          <!-- CONDICIONES -->
-          <div class="grupo-formulario opcion-checkbox">
-            <label>
-              <input type="checkbox" id="condiciones" />
-              Acepto las condiciones de participación.
-            </label>
-          </div>
+                    <!-- CORREO -->
 
-          <!-- BOTONES -->
-          <div class="acciones-formulario">
-            <button type="submit" class="boton" id="btnGuardar">Registrar inscripción</button>
+                    <div class="grupo-formulario">
 
-            <button type="button" class="boton boton-cancelar" id="btnCancelar" style="display: none">
-              Cancelar edición
-            </button>
-          </div>
-        </form>
-      </section>
+                        <label for="correo">Correo electrónico:</label>
 
-      <!-- TABLA DE INSCRIPCIONES -->
-      <section class="tabla-contenedor">
-        <h2>Estudiantes inscritos</h2>
+                        <input
+                            type="email"
+                            id="correo"
+                            placeholder="ejemplo@correo.com"
+                        >
 
-        <p>Listado de todas las inscripciones registradas.</p>
+                    </div>
 
-        <table class="tabla-inscripciones">
-          <thead>
-            <tr>
-              <th>Estudiante</th>
-              <th>Correo</th>
-              <th>Carrera</th>
-              <th>Actividad</th>
-              <th>Fecha</th>
-              <th>Género</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
 
-          <tbody id="tablaInscripciones">
-            <!-- Los registros aparecerán mediante JavaScript -->
-          </tbody>
-        </table>
-      </section>
+                    <!-- CARRERA -->
+
+                    <div class="grupo-formulario">
+
+                        <label for="carrera">Carrera universitaria:</label>
+
+                        <select id="carrera">
+
+                            <option value="">
+                                Seleccione una carrera
+                            </option>
+
+                            <option value="Software">
+                                Software
+                            </option>
+
+                            <option value="Sistemas de Información">
+                                Sistemas de Información
+                            </option>
+
+                            <option value="Tecnologías de la Información">
+                                Tecnologías de la Información
+                            </option>
+
+                            <option value="Ingeniería Civil">
+                                Ingeniería Civil
+                            </option>
+
+                            <option value="Otra">
+                                Otra
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ACTIVIDAD -->
+
+                    <div class="grupo-formulario">
+
+                        <label for="actividad">Actividad:</label>
+
+                        <select id="actividad">
+
+                            <option value="">
+                                Seleccione una actividad
+                            </option>
+
+                            <option value="Fútbol">Fútbol</option>
+
+                            <option value="Básquet">Básquet</option>
+
+                            <option value="Voleibol">Voleibol</option>
+
+                            <option value="Danza">Danza</option>
+
+                            <option value="Música">Música</option>
+
+                            <option value="Yoga">Yoga</option>
+
+                            <option value="Pintura">Pintura</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- FECHA -->
+
+                    <div class="grupo-formulario">
+
+                        <label for="fecha">
+                            Fecha de inscripción:
+                        </label>
+
+                        <input type="date" id="fecha">
+
+                    </div>
+
+                </div>
+
+
+                <!-- GÉNERO -->
+
+                <div class="grupo-formulario">
+
+                    <label>Género:</label>
+
+                    <div class="opciones-radio">
+
+                        <label>
+
+                            <input
+                                type="radio"
+                                name="genero"
+                                value="Masculino"
+                            >
+
+                            Masculino
+
+                        </label>
+
+
+                        <label>
+
+                            <input
+                                type="radio"
+                                name="genero"
+                                value="Femenino"
+                            >
+
+                            Femenino
+
+                        </label>
+
+
+                        <label>
+
+                            <input
+                                type="radio"
+                                name="genero"
+                                value="Otro"
+                            >
+
+                            Otro
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONDICIONES -->
+
+                <div class="grupo-formulario opcion-checkbox">
+
+                    <label>
+
+                        <input type="checkbox" id="condiciones">
+
+                        Acepto las condiciones de participación.
+
+                    </label>
+
+                </div>
+
+
+                <!-- BOTONES -->
+
+                <div class="acciones-formulario">
+
+                    <button
+                        type="submit"
+                        class="boton"
+                        id="btnGuardar"
+                    >
+                        Registrar inscripción
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="boton boton-cancelar"
+                        id="btnCancelar"
+                        style="display:none;"
+                    >
+                        Cancelar edición
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- TABLA DE INSCRIPCIONES -->
+
+        <section class="tabla-contenedor">
+
+            <h2>Estudiantes inscritos</h2>
+
+            <p>
+                Listado de todas las inscripciones registradas.
+            </p>
+
+            <table class="tabla-inscripciones">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Estudiante</th>
+
+                        <th>Correo</th>
+
+                        <th>Carrera</th>
+
+                        <th>Actividad</th>
+
+                        <th>Fecha</th>
+
+                        <th>Género</th>
+
+                        <th>Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="tablaInscripciones">
+
+                    <!-- Los registros aparecerán mediante JavaScript -->
+
+                </tbody>
+
+            </table>
+
+        </section>
+
     </main>
 
+
     <!-- PIE DE PÁGINA -->
+
     <footer class="pie-pagina">
-      <p>&copy; 2026 CulturaUG · Grupo N1: Portal de Actividades Culturales y Deportivas</p>
-      <p>Universidad de Guayaquil · Facultad de Ciencias Matemáticas y Físicas · Desarrollo de Aplicaciones Web</p>
+
+        <p>
+            CulturaUG - Portal de Actividades Culturales,
+            Deportivas y de Bienestar
+        </p>
+
+        <p>Universidad de Guayaquil</p>
+
+        <p>Desarrollado por Franco Ruiz Carlos</p>
+
     </footer>
 
-    <!-- JavaScript externo -->
-    <script src="js/crudInscripciones.js"></script>
-  </body>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../js/crudInscripciones.js"></script>
+
+</body>
+
 </html>
+
