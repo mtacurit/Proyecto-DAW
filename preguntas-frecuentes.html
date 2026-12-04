@@ -1,285 +1,376 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta name="author" content="Franco Ruiz Carlos" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Preguntas Frecuentes | UniActiva</title>
+    <meta name="author" content="Franco Ruiz Carlos">
+    <meta name="description" content="Preguntas frecuentes de CulturaUG">
 
-    <!-- CSS externo -->
-    <link rel="stylesheet" href="css/estilos.css" />
+    <title>Preguntas Frecuentes | CulturaUG</title>
 
-    <!-- CSS interno -->
+    <!-- CSS compartido del grupo -->
+    <link rel="stylesheet" href="../css/estilos.css">
+
+    <!-- Estilos específicos de esta sección -->
     <style>
-      .portada-faq {
-        background: linear-gradient(120deg, #123d36, #218b65);
-        color: white;
-        padding: 55px 25px;
-        text-align: center;
-        border-radius: 14px;
-        margin-bottom: 35px;
-      }
+        .contenedor-faq {
+            max-width: 850px;
+            margin: 0 auto;
+        }
 
-      .portada-faq h1 {
-        font-size: 35px;
-        margin-bottom: 12px;
-      }
+        .buscador-faq {
+            margin: 25px 0;
+        }
 
-      .contenedor-faq {
-        max-width: 850px;
-        margin: auto;
-      }
+        .buscador-faq input {
+            padding: 14px;
+        }
 
-      .categoria-faq {
-        color: #176b50;
-        margin: 25px 0 12px;
-      }
+        .categoria-faq {
+            margin: 30px 0 14px;
+            color: var(--color-acento);
+            border-bottom: 2px solid var(--color-borde);
+            padding-bottom: 8px;
+        }
 
-      .pregunta {
-        background: white;
-        border-radius: 9px;
-        margin-bottom: 12px;
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-        overflow: hidden;
-      }
+        .pregunta {
+            background: var(--color-superficie);
+            border: 1px solid var(--color-borde);
+            border-radius: var(--radio);
+            margin-bottom: 12px;
+            box-shadow: var(--sombra);
+            overflow: hidden;
+        }
 
-      .boton-pregunta {
-        width: 100%;
-        padding: 18px;
-        background: white;
-        border: none;
-        text-align: left;
-        font-size: 16px;
-        font-weight: bold;
-        color: #26332f;
-        cursor: pointer;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-      }
+        .boton-pregunta {
+            width: 100%;
+            padding: 18px;
+            background: white;
+            border: none;
+            text-align: left;
+            font: inherit;
+            font-weight: 600;
+            color: var(--color-texto);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
 
-      .boton-pregunta:hover {
-        background: #eaf5ef;
-      }
+        .boton-pregunta:hover {
+            background: #f1f4fb;
+        }
 
-      .respuesta {
-        display: none;
-        padding: 0 18px 18px;
-        color: #586761;
-      }
+        .boton-pregunta:focus-visible {
+            outline: 3px solid var(--color-secundario);
+            outline-offset: -3px;
+        }
 
-      .respuesta.activa {
-        display: block;
-      }
+        .simbolo {
+            color: var(--color-acento);
+            font-size: 23px;
+            font-weight: bold;
+        }
 
-      .simbolo {
-        color: #16845c;
-        font-size: 22px;
-      }
+        .respuesta {
+            display: none;
+            padding: 0 18px 16px;
+            color: var(--color-suave);
+        }
 
-      .buscador-faq {
-        max-width: 600px;
-        margin: 25px auto;
-      }
+        .respuesta.activa {
+            display: block;
+        }
 
-      .mensaje-sin-resultados {
-        display: none;
-        text-align: center;
-        padding: 20px;
-        color: #a33;
-      }
+        .respuesta p {
+            margin: 0;
+        }
 
-      .buscador-faq input[type="text"] {
-        width: 100%;
-        padding: 14px;
-        border: 1px solid #ccd7d1;
-        border-radius: 8px;
-        font-size: 15px;
-      }
+        .mensaje-sin-resultados {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: var(--color-error);
+        }
 
-      .tarjeta {
-        background-color: white;
-        padding: 25px;
-        border-radius: 12px;
-        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
-      }
+        .contacto-faq {
+            text-align: center;
+            margin-top: 35px;
+        }
 
-      .tarjeta h2 {
-        color: #176b50;
-        margin-bottom: 10px;
-      }
-
-      .tarjeta p {
-        color: #586761;
-      }
-
-      .boton {
-        display: inline-block;
-        background-color: #16845c;
-        color: white;
-        padding: 12px 22px;
-        border: none;
-        border-radius: 7px;
-        text-decoration: none;
-        cursor: pointer;
-        font-weight: bold;
-        transition: background 0.3s;
-      }
-
-      .boton:hover {
-        background-color: #106644;
-      }
+        .contacto-faq p {
+            color: var(--color-suave);
+        }
     </style>
-  </head>
 
-  <body>
-    <!-- Encabezado -->
-    <header class="encabezado">
-      <div class="contenedor encabezado-contenido">
-        <div class="logo">UniActiva</div>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO COMPARTIDO -->
+    <header id="encabezado">
+
+        <a href="../index.html" class="logo-enlace">
+            <img src="../img/Logo.png"
+                 alt="Logo de la Universidad de Guayaquil">
+            <span>CulturaUG</span>
+        </a>
 
         <nav class="menu">
-          <a href="index.html">Inicio</a>
-          <a href="inscripciones.html">Inscripciones</a>
-          <a href="preguntas-frecuentes.html">Preguntas frecuentes</a>
-          <a href="crud/crudInscripciones.html">Administración</a>
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="inscripciones.html">Inscripciones</a></li>
+                <li><a href="preguntas-frecuentes.html" class="activa">Preguntas frecuentes</a></li>
+                <li><a href="../crud/crudInscripciones.html">Administración</a></li>
+            </ul>
         </nav>
-      </div>
+
     </header>
 
-    <main id="contenido-principal" class="contenedor">
-      <!-- Portada -->
-      <section class="portada-faq">
-        <h1>Preguntas frecuentes</h1>
+    <!-- CONTENIDO -->
+    <main>
 
-        <p>Encuentra respuestas a las dudas más comunes sobre las actividades e inscripciones de UniActiva.</p>
-      </section>
+        <!-- PORTADA -->
+        <section class="portada-seccion">
 
-      <!-- Buscador -->
-      <section class="contenedor-faq">
-        <h2>¿En qué podemos ayudarte?</h2>
+            <h1>Preguntas frecuentes</h1>
 
-        <div class="buscador-faq">
-          <input
-            type="text"
-            id="buscarPregunta"
-            placeholder="Buscar una pregunta..."
-            style="width: 100%; padding: 14px; border-radius: 8px"
-          />
-        </div>
+            <p>
+                Encuentra respuestas a las dudas más comunes
+                sobre las actividades culturales y deportivas
+                de la Universidad de Guayaquil.
+            </p>
 
-        <p class="mensaje-sin-resultados" id="sinResultados">No encontramos preguntas relacionadas con tu búsqueda.</p>
-
-        <!-- Categoría 1 -->
-        <h3 class="categoria-faq">Inscripciones</h3>
-
-        <article class="pregunta">
-          <button class="boton-pregunta">
-            ¿Quiénes pueden inscribirse?
-            <span class="simbolo">+</span>
-          </button>
-
-          <div class="respuesta">
-            Pueden inscribirse los estudiantes de la comunidad universitaria que cumplan las condiciones establecidas
-            para cada actividad.
-          </div>
-        </article>
-
-        <article class="pregunta">
-          <button class="boton-pregunta">
-            ¿Cómo puedo realizar una inscripción?
-            <span class="simbolo">+</span>
-          </button>
-
-          <div class="respuesta">
-            Debes ingresar a la sección de inscripciones, completar el formulario con tus datos personales, seleccionar
-            una actividad y registrar tu solicitud.
-          </div>
-        </article>
-
-        <article class="pregunta">
-          <button class="boton-pregunta">
-            ¿Puedo inscribirme en varias actividades?
-            <span class="simbolo">+</span>
-          </button>
-
-          <div class="respuesta">
-            Sí, siempre que exista disponibilidad de cupos y los horarios de las actividades no se crucen.
-          </div>
-        </article>
-
-        <!-- Categoría 2 -->
-        <h3 class="categoria-faq">Cupos y horarios</h3>
-
-        <article class="pregunta">
-          <button class="boton-pregunta">
-            ¿Cómo puedo saber si hay cupos disponibles?
-            <span class="simbolo">+</span>
-          </button>
-
-          <div class="respuesta">
-            Puedes consultar la disponibilidad de cada actividad antes de realizar tu inscripción.
-          </div>
-        </article>
-
-        <article class="pregunta">
-          <button class="boton-pregunta">
-            ¿Dónde puedo consultar los horarios?
-            <span class="simbolo">+</span>
-          </button>
-
-          <div class="respuesta">
-            Los horarios se publicarán junto con la información de cada actividad en el portal UniActiva.
-          </div>
-        </article>
-
-        <!-- Categoría 3 -->
-        <h3 class="categoria-faq">Cancelaciones y confirmaciones</h3>
-
-        <article class="pregunta">
-          <button class="boton-pregunta">
-            ¿Cómo puedo cancelar mi inscripción?
-            <span class="simbolo">+</span>
-          </button>
-
-          <div class="respuesta">
-            Puedes comunicarte con los organizadores de la actividad para solicitar la cancelación de tu registro.
-          </div>
-        </article>
-
-        <article class="pregunta">
-          <button class="boton-pregunta">
-            ¿Cómo sé si mi inscripción fue registrada?
-            <span class="simbolo">+</span>
-          </button>
-
-          <div class="respuesta">
-            Después de completar el formulario, podrás consultar el registro de tu inscripción en el sistema.
-          </div>
-        </article>
-
-        <!-- Contacto -->
-        <section class="tarjeta" style="margin-top: 35px; text-align: center">
-          <h2>¿Tienes otra pregunta?</h2>
-
-          <p>Si no encontraste la respuesta que buscabas, puedes comunicarte con nuestro equipo.</p>
-
-          <br />
-
-          <a href="inscripciones.html" class="boton"> Volver a inscripciones </a>
         </section>
-      </section>
+
+        <section class="contenedor-faq">
+
+            <div class="introduccion">
+                <h2>¿En qué podemos ayudarte?</h2>
+
+                <p>
+                    Aquí encontrarás información sobre inscripciones,
+                    actividades, horarios y registros.
+                </p>
+            </div>
+
+            <!-- BUSCADOR -->
+            <div class="buscador-faq">
+
+                <input
+                    type="text"
+                    id="buscarPregunta"
+                    placeholder="Buscar una pregunta..."
+                    aria-label="Buscar preguntas frecuentes"
+                >
+
+            </div>
+
+            <p class="mensaje-sin-resultados" id="sinResultados">
+                No encontramos preguntas relacionadas con tu búsqueda.
+                Intenta con otras palabras.
+            </p>
+
+            <!-- CATEGORÍA 1 -->
+            <h3 class="categoria-faq">Inscripciones</h3>
+
+            <article class="pregunta">
+
+                <button class="boton-pregunta" aria-expanded="false">
+                    ¿Quiénes pueden inscribirse?
+                    <span class="simbolo">+</span>
+                </button>
+
+                <div class="respuesta">
+                    <p>
+                        Pueden participar los estudiantes de la
+                        Universidad de Guayaquil que cumplan los
+                        requisitos establecidos para cada actividad.
+                    </p>
+                </div>
+
+            </article>
+
+            <article class="pregunta">
+
+                <button class="boton-pregunta" aria-expanded="false">
+                    ¿Cómo puedo realizar una inscripción?
+                    <span class="simbolo">+</span>
+                </button>
+
+                <div class="respuesta">
+                    <p>
+                        Ingresa a la sección de Inscripciones,
+                        completa el formulario con tus datos personales,
+                        selecciona una actividad y registra tu solicitud.
+                    </p>
+                </div>
+
+            </article>
+
+            <article class="pregunta">
+
+                <button class="boton-pregunta" aria-expanded="false">
+                    ¿Puedo inscribirme en varias actividades?
+                    <span class="simbolo">+</span>
+                </button>
+
+                <div class="respuesta">
+                    <p>
+                        Puedes solicitar la inscripción en varias
+                        actividades, siempre que existan cupos
+                        disponibles y los horarios sean compatibles.
+                    </p>
+                </div>
+
+            </article>
+
+            <!-- CATEGORÍA 2 -->
+            <h3 class="categoria-faq">Actividades y horarios</h3>
+
+            <article class="pregunta">
+
+                <button class="boton-pregunta" aria-expanded="false">
+                    ¿Qué actividades ofrece CulturaUG?
+                    <span class="simbolo">+</span>
+                </button>
+
+                <div class="respuesta">
+                    <p>
+                        CulturaUG está orientado a la difusión y gestión
+                        de actividades culturales y deportivas para
+                        la comunidad universitaria.
+                    </p>
+                </div>
+
+            </article>
+
+            <article class="pregunta">
+
+                <button class="boton-pregunta" aria-expanded="false">
+                    ¿Dónde puedo consultar los horarios?
+                    <span class="simbolo">+</span>
+                </button>
+
+                <div class="respuesta">
+                    <p>
+                        Puedes revisar los horarios en la información
+                        publicada para cada actividad dentro del portal.
+                    </p>
+                </div>
+
+            </article>
+
+            <article class="pregunta">
+
+                <button class="boton-pregunta" aria-expanded="false">
+                    ¿Cómo puedo saber si hay cupos disponibles?
+                    <span class="simbolo">+</span>
+                </button>
+
+                <div class="respuesta">
+                    <p>
+                        Consulta la información de cada actividad
+                        antes de registrarte. La disponibilidad dependerá
+                        de los cupos establecidos por sus organizadores.
+                    </p>
+                </div>
+
+            </article>
+
+            <!-- CATEGORÍA 3 -->
+            <h3 class="categoria-faq">Registros y cancelaciones</h3>
+
+            <article class="pregunta">
+
+                <button class="boton-pregunta" aria-expanded="false">
+                    ¿Cómo sé si mi inscripción fue registrada?
+                    <span class="simbolo">+</span>
+                </button>
+
+                <div class="respuesta">
+                    <p>
+                        Una vez completado el formulario, podrás consultar
+                        el registro de tu inscripción mediante las
+                        funciones habilitadas en el sistema.
+                    </p>
+                </div>
+
+            </article>
+
+            <article class="pregunta">
+
+                <button class="boton-pregunta" aria-expanded="false">
+                    ¿Puedo corregir mis datos después de inscribirme?
+                    <span class="simbolo">+</span>
+                </button>
+
+                <div class="respuesta">
+                    <p>
+                        Si necesitas corregir algún dato, comunícate
+                        con el personal responsable para solicitar
+                        la actualización de tu información.
+                    </p>
+                </div>
+
+            </article>
+
+            <article class="pregunta">
+
+                <button class="boton-pregunta" aria-expanded="false">
+                    ¿Cómo puedo cancelar mi inscripción?
+                    <span class="simbolo">+</span>
+                </button>
+
+                <div class="respuesta">
+                    <p>
+                        Debes comunicarte con los responsables
+                        de la actividad e informar que deseas
+                        cancelar tu registro.
+                    </p>
+                </div>
+
+            </article>
+
+            <!-- CONTACTO -->
+            <section class="tarjeta contacto-faq">
+
+                <h2>¿Necesitas más ayuda?</h2>
+
+                <p>
+                    Si no encontraste la respuesta que buscabas,
+                    puedes regresar a la sección de inscripciones.
+                </p>
+
+                <div class="grupo-botones" style="justify-content:center;">
+                    <a href="inscripciones.html" class="boton-principal">
+                        Ir a inscripciones
+                    </a>
+                    <a href="../index.html" class="boton-secundario">
+                        Volver al inicio
+                    </a>
+                </div>
+
+            </section>
+
+        </section>
+
     </main>
 
+    <!-- PIE DE PÁGINA COMPARTIDO -->
     <footer class="pie-pagina">
-      <p>&copy; 2026 CulturaUG · Grupo N1: Portal de Actividades Culturales y Deportivas</p>
-      <p>Universidad de Guayaquil · Facultad de Ciencias Matemáticas y Físicas · Desarrollo de Aplicaciones Web</p>
+
+        <p>CulturaUG - Portal de Actividades Culturales y Deportivas</p>
+        <p>Universidad de Guayaquil</p>
+        <p>Desarrollado por Franco Ruiz Carlos</p>
+
     </footer>
 
-    <!-- JavaScript externo -->
-    <script src="js/preguntas-frecuentes.js"></script>
-  </body>
+    <script src="../js/preguntas-frecuentes.js"></script>
+
+</body>
 </html>
