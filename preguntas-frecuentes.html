@@ -1,142 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Franco Ruiz Carlos" />
+    <title>Preguntas Frecuentes | CulturaUG</title>
+    <link rel="stylesheet" href="css/estilos.css" />
 
-<section id="preguntas-frecuentes">
+    <style>
+      /* CONFIGURACIÓN GENERAL */
 
-    <!-- PORTADA -->
-    <div class="portada-seccion">
+      body {
+        background-color: #f4f5fc;
+        font-family: Arial, sans-serif;
+        margin: 0;
+      }
+
+      /* ENCABEZADO */
+
+      header.encabezado {
+        background: #20447e !important;
+        color: white;
+        padding: 12px 0;
+      }
+
+      .encabezado-contenido {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      /* LOGO CULTURAUG */
+
+      .logo-cultura {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: white;
+        font-size: 25px;
+        font-weight: bold;
+      }
+
+      .logo-cultura img {
+        width: 65px;
+        height: 65px;
+        object-fit: contain;
+        background: white;
+        border-radius: 10px;
+        padding: 4px;
+      }
+
+      /* MENÚ DE NAVEGACIÓN */
+
+      nav.menu {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      nav.menu a {
+        color: white !important;
+        text-decoration: none;
+        padding: 12px 15px;
+        border-radius: 25px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      nav.menu a:hover,
+      nav.menu a.activo {
+        background: #5275a8;
+      }
+
+      /* CONTENIDO PRINCIPAL */
+
+      #contenido-principal {
+        max-width: 1250px;
+        margin: 35px auto;
+        padding: 0 20px;
+      }
+
+      /* PORTADA */
+
+      .portada-inscripciones {
+        background: linear-gradient(110deg, #20447e, #10836d);
+        color: white;
+        padding: 65px 30px;
+        border-radius: 16px;
+        margin-bottom: 40px;
+        text-align: left;
+        box-sizing: border-box;
+      }
+
+      .portada-inscripciones h1 {
+        color: white;
+        font-size: 38px;
+        margin: 0 0 18px;
+      }
+
+      .portada-inscripciones p {
+        font-size: 17px;
+        line-height: 1.7;
+        max-width: 850px;
+      }
+
+      /* BOTONES DE PORTADA */
+
+      .botones-portada {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+      }
+
+      .btn-principal {
+        display: inline-block;
+        background: #f5ad00;
+        color: #172b46 !important;
+        padding: 15px 25px;
+        border-radius: 13px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .btn-principal:hover {
+        background: #ffc83d;
+        transform: translateY(-2px);
+      }
+
+      .btn-secundario {
+        display: inline-block;
+        border: 2px solid white;
+        color: white !important;
+        padding: 13px 23px;
+        border-radius: 13px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .btn-secundario:hover {
+        background: white;
+        color: #20447e !important;
+      }
+
+      /* TÍTULOS */
+
+      .titulo-seccion {
+        color: #20447e;
+        font-size: 27px;
+        margin-bottom: 12px;
+      }
+
+      .descripcion-seccion {
+        color: #647080;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      /* TARJETAS DE PASOS */
+
+      .seccion-pasos {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin: 30px 0 45px;
+      }
+
+      .seccion-pasos .tarjeta {
+        background: white;
+        padding: 25px;
+        border-radius: 13px;
+        border: 1px solid #e1e5eb;
+        border-top: 5px solid #16856b;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        transition: 0.3s;
+      }
+
+      .seccion-pasos .tarjeta:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+      }
+
+      .numero-paso {
+        background: #16856b;
+        color: white;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 18px;
+      }
+
+      .seccion-pasos h3 {
+        color: #20447e;
+        font-size: 18px;
+      }
+
+      .seccion-pasos p {
+        color: #687383;
+        line-height: 1.6;
+      }
+
+      /* REQUISITOS */
+
+      .tarjeta-requisitos {
+        background: white;
+        padding: 30px;
+        border-radius: 14px;
+        border: 1px solid #e1e5eb;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        margin-top: 25px;
+      }
+
+      .requisitos {
+        padding-left: 25px;
+        color: #505d6d;
+        line-height: 2;
+      }
+
+      .requisitos li {
+        margin-bottom: 7px;
+      }
+
+      /* BOTÓN */
+
+      .boton {
+        background: #16856b;
+        color: white;
+        border: none;
+        padding: 13px 22px;
+        border-radius: 9px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.3s;
+      }
+
+      .boton:hover {
+        background: #10664f;
+      }
+
+      /* MENSAJE DE RECOMENDACIONES */
+
+      .mensaje-inscripcion {
+        display: none;
+        background: #e0f5e9;
+        color: #176b50;
+        padding: 18px;
+        border-radius: 9px;
+        margin-top: 20px;
+        line-height: 1.6;
+      }
+
+      /* INVITACIÓN FINAL */
+
+      .invitacion {
+        background: linear-gradient(110deg, #20447e, #16856b);
+        color: white;
+        padding: 45px 25px;
+        border-radius: 15px;
+        text-align: center;
+        margin: 45px 0;
+      }
+
+      .invitacion h2 {
+        color: white;
+        font-size: 28px;
+      }
+
+      .invitacion p {
+        line-height: 1.7;
+      }
+
+      .invitacion .btn-principal {
+        margin-top: 15px;
+      }
+
+      /* PIE DE PÁGINA */
+
+      footer.pie-pagina {
+        background: #17335f;
+        color: white;
+        text-align: center;
+        padding: 25px 15px;
+        margin-top: 40px;
+      }
+
+      /* DISEÑO RESPONSIVO */
+
+      @media (max-width: 900px) {
+        .seccion-pasos {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .encabezado-contenido {
+          flex-direction: column;
+        }
+
+        nav.menu {
+          justify-content: center;
+        }
+
+        nav.menu a {
+          padding: 9px;
+          font-size: 14px;
+        }
+
+        .portada-inscripciones {
+          padding: 35px 22px;
+        }
+
+        .portada-inscripciones h1 {
+          font-size: 28px;
+        }
+
+        .seccion-pasos {
+          grid-template-columns: 1fr;
+        }
+
+        .botones-portada {
+          flex-direction: column;
+        }
+
+        .botones-portada a {
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <!-- MENÚ PRINCIPAL-->
+  <header id="encabezado">
+    <a class="logo-enlace" href="index.html"
+      ><img src="img/Logo.png" height="44" alt="Logotipo de la Universidad de Guayaquil" /><span>CulturaUG</span></a
+    >
+    <nav class="menu" aria-label="Menú principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="culturales.html">Culturales</a></li>
+        <li><a href="deportes.html">Deportes</a></li>
+        <li><a href="bienestar.html">Bienestar</a></li>
+        <li><a href="inscripciones.html">Inscripciones</a></li>
+        <li><a href="valoraciones.html">Valoraciones</a></li>
+        <li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- MENÚ DE GESTIÓN CRUD: permanece visible -->
+  <nav class="menu-gestion">
+    <strong>Gestión (CRUD):</strong>
+    <a href="#organizadores">Organizadores</a>
+    <a href="#actividades">Actividades culturales</a>
+    <a href="#torneos">Torneos</a>
+    <a href="#bienestar">Clases de bienestar</a>
+    <a href="#inscripciones" class="activa">Inscripciones</a>
+    <a href="#valoraciones">Valoraciones</a>
+  </nav>
+  <body>
+    <section id="preguntas-frecuentes">
+      <!-- PORTADA -->
+      <div class="portada-seccion">
         <h1>Preguntas frecuentes</h1>
-        <p>
-            Encuentra respuestas a las dudas más comunes sobre
-            las actividades y los procesos de CulturaUG.
-        </p>
-    </div>
+        <p>Encuentra respuestas a las dudas más comunes sobre las actividades y los procesos de CulturaUG.</p>
+      </div>
 
-    <!-- INTRODUCCIÓN -->
-    <section class="introduccion">
+      <!-- INTRODUCCIÓN -->
+      <section class="introduccion">
         <h2>¿Necesitas ayuda?</h2>
         <p>
-            En esta sección encontrarás información útil para conocer
-            las actividades culturales, deportivas y de bienestar,
-            así como el proceso de inscripción.
+          En esta sección encontrarás información útil para conocer las actividades culturales, deportivas y de
+          bienestar, así como el proceso de inscripción.
         </p>
-    </section>
+      </section>
 
-    <!-- PREGUNTAS SOBRE INSCRIPCIONES -->
-    <section>
+      <!-- PREGUNTAS SOBRE INSCRIPCIONES -->
+      <section>
         <h2>Inscripciones</h2>
 
         <details class="tarjeta">
-            <summary>¿Cómo puedo inscribirme en una actividad?</summary>
-            <p>
-                Debes ingresar a la sección de Inscripciones, seleccionar
-                la actividad de tu interés y completar el formulario
-                con tus datos personales.
-            </p>
+          <summary>¿Cómo puedo inscribirme en una actividad?</summary>
+          <p>
+            Debes ingresar a la sección de Inscripciones, seleccionar la actividad de tu interés y completar el
+            formulario con tus datos personales.
+          </p>
         </details>
 
         <details class="tarjeta">
-            <summary>¿Qué información necesito para inscribirme?</summary>
-            <p>
-                Necesitas proporcionar tus nombres, apellidos,
-                correo electrónico, carrera universitaria, actividad
-                seleccionada y los demás datos solicitados.
-            </p>
+          <summary>¿Qué información necesito para inscribirme?</summary>
+          <p>
+            Necesitas proporcionar tus nombres, apellidos, correo electrónico, carrera universitaria, actividad
+            seleccionada y los demás datos solicitados.
+          </p>
         </details>
 
         <details class="tarjeta">
-            <summary>¿Puedo inscribirme en varias actividades?</summary>
-            <p>
-                La participación en varias actividades dependerá de
-                la disponibilidad de cupos y de las condiciones
-                establecidas para cada una.
-            </p>
+          <summary>¿Puedo inscribirme en varias actividades?</summary>
+          <p>
+            La participación en varias actividades dependerá de la disponibilidad de cupos y de las condiciones
+            establecidas para cada una.
+          </p>
         </details>
 
         <details class="tarjeta">
-            <summary>¿Cómo puedo comprobar mi inscripción?</summary>
-            <p>
-                Puedes consultar los registros en el apartado de
-                Gestión (CRUD), en la sección de Inscripciones.
-            </p>
+          <summary>¿Cómo puedo comprobar mi inscripción?</summary>
+          <p>Puedes consultar los registros en el apartado de Gestión (CRUD), en la sección de Inscripciones.</p>
         </details>
-    </section>
+      </section>
 
-    <!-- PREGUNTAS SOBRE ACTIVIDADES -->
-    <section>
+      <!-- PREGUNTAS SOBRE ACTIVIDADES -->
+      <section>
         <h2>Actividades culturales y deportivas</h2>
 
         <details class="tarjeta">
-            <summary>¿Qué actividades ofrece CulturaUG?</summary>
-            <p>
-                Entre las actividades disponibles se encuentran fútbol,
-                básquet, voleibol, danza, música, yoga y pintura.
-            </p>
+          <summary>¿Qué actividades ofrece CulturaUG?</summary>
+          <p>
+            Entre las actividades disponibles se encuentran fútbol, básquet, voleibol, danza, música, yoga y pintura.
+          </p>
         </details>
 
         <details class="tarjeta">
-            <summary>¿Necesito experiencia previa para participar?</summary>
-            <p>
-                No necesariamente. Puedes consultar las condiciones
-                de participación de cada actividad para conocer
-                sus requisitos.
-            </p>
+          <summary>¿Necesito experiencia previa para participar?</summary>
+          <p>
+            No necesariamente. Puedes consultar las condiciones de participación de cada actividad para conocer sus
+            requisitos.
+          </p>
         </details>
 
         <details class="tarjeta">
-            <summary>¿Dónde puedo consultar los horarios?</summary>
-            <p>
-                Los horarios y lugares de las actividades deben
-                consultarse mediante los canales oficiales de
-                información de la Universidad de Guayaquil.
-            </p>
+          <summary>¿Dónde puedo consultar los horarios?</summary>
+          <p>
+            Los horarios y lugares de las actividades deben consultarse mediante los canales oficiales de información de
+            la Universidad de Guayaquil.
+          </p>
         </details>
-    </section>
+      </section>
 
-    <!-- PREGUNTAS SOBRE REGISTROS -->
-    <section>
+      <!-- PREGUNTAS SOBRE REGISTROS -->
+      <section>
         <h2>Registros y consultas</h2>
 
         <details class="tarjeta">
-            <summary>¿Qué hago si ingresé incorrectamente mis datos?</summary>
-            <p>
-                Verifica la información registrada y solicita
-                la corrección correspondiente mediante los
-                canales de atención disponibles.
-            </p>
+          <summary>¿Qué hago si ingresé incorrectamente mis datos?</summary>
+          <p>
+            Verifica la información registrada y solicita la corrección correspondiente mediante los canales de atención
+            disponibles.
+          </p>
         </details>
 
         <details class="tarjeta">
-            <summary>¿Puedo modificar o cancelar una inscripción?</summary>
-            <p>
-                La modificación o cancelación dependerá de las
-                opciones habilitadas en el sistema y de las
-                condiciones de cada actividad.
-            </p>
+          <summary>¿Puedo modificar o cancelar una inscripción?</summary>
+          <p>
+            La modificación o cancelación dependerá de las opciones habilitadas en el sistema y de las condiciones de
+            cada actividad.
+          </p>
         </details>
 
         <details class="tarjeta">
-            <summary>¿Qué hago si tengo problemas con el formulario?</summary>
-            <p>
-                Comprueba que todos los campos estén completos
-                y que los datos sean correctos. Si el problema
-                continúa, solicita asistencia por los canales
-                correspondientes.
-            </p>
+          <summary>¿Qué hago si tengo problemas con el formulario?</summary>
+          <p>
+            Comprueba que todos los campos estén completos y que los datos sean correctos. Si el problema continúa,
+            solicita asistencia por los canales correspondientes.
+          </p>
         </details>
-    </section>
+      </section>
 
-    <!-- MENSAJE FINAL -->
-    <section class="tarjeta">
+      <!-- MENSAJE FINAL -->
+      <section class="tarjeta">
         <h2>¿Todavía tienes dudas?</h2>
-        <p>
-            Esperamos que esta información te ayude a conocer
-            mejor CulturaUG y a participar en sus actividades.
-        </p>
+        <p>Esperamos que esta información te ayude a conocer mejor CulturaUG y a participar en sus actividades.</p>
+      </section>
     </section>
 
-</section>
-
-
-</body>
+    <footer class="pie-pagina">
+      <p>&copy; 2026 CulturaUG · Grupo N1: Portal de Actividades Culturales y Deportivas</p>
+      <p>Universidad de Guayaquil · Facultad de Ciencias Matemáticas y Físicas · Desarrollo de Aplicaciones Web</p>
+    </footer>
+  </body>
 </html>
-
-
